@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrangZeb — Memecoin Trader &amp; Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg: #080b11;
+      --card: rgba(15, 20, 30, 0.88);
+      --border: rgba(255, 255, 255, 0.09);
+      --sol-purple: #9945ff;
+      --sol-green: #14f195;
+      --gold: #f5c542;
+    }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: #f3f4f6;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(620px 360px at 12% 8%, rgba(153, 69, 255, 0.22), transparent 65%),
+        radial-gradient(540px 320px at 90% 16%, rgba(20, 241, 149, 0.16), transparent 65%),
+        radial-gradient(500px 380px at 50% 96%, rgba(245, 197, 66, 0.09), transparent 70%),
+        var(--bg);
+    }
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .avatar-ring {
+      background: linear-gradient(135deg, var(--sol-purple), var(--sol-green), var(--gold));
+      padding: 3px;
+      border-radius: 9999px;
+      box-shadow: 0 0 28px rgba(20, 241, 149, 0.28), 0 0 42px rgba(153, 69, 255, 0.24);
+    }
+    .link-btn {
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(20, 241, 149, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, rgba(153, 69, 255, 0.28), rgba(20, 241, 149, 0.22));
+      border-color: rgba(20, 241, 149, 0.45);
+      color: #ffffff;
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-400/30 selection:text-white">
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <main class="max-w-xl mx-auto px-4 py-6 sm:py-10">
+    <section class="glass rounded-3xl overflow-hidden shadow-2xl">
+      <!-- Banner -->
+      <div class="relative w-full aspect-[21/9] bg-black overflow-hidden">
+        <img
+          src="banner.jpg"
+          alt="OrangZeb Memecoin Trader &amp; Creator Banner"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0b0f17] via-transparent to-black/20"></div>
+      </div>
+
+      <!-- Profile Header -->
+      <div class="px-5 sm:px-6 pb-6">
+        <div class="flex items-end justify-between -mt-12 sm:-mt-14 mb-4 relative z-10">
+          <div class="avatar-ring w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+            <img
+              src="avatar.jpg"
+              alt="OrangZeb 3D Avatar"
+              class="w-full h-full rounded-full object-cover bg-[#0b0f17]"
+            />
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Solana Trenches 24/7
+          </span>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">OrangZeb Nagra</h1>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">Memecoin Creator</span>
+          </div>
+          <p class="text-sm font-medium text-emerald-300/90">@orangzeb_9 · Pakistan</p>
+        </div>
+
+        <p class="mt-3 text-sm sm:text-[15px] leading-relaxed text-gray-300">
+          Real guy trading and building in the memecoin space every day. I hunt early internet trends, launch fresh meme ideas on <span class="text-white font-semibold">Solana</span>, watch <span class="text-white font-semibold">OKX X Layer</span>, and run my own custom 24/7 alert bot so I catch news and viral X moves fast. No hype, no fake promises — just real work and culture.
+        </p>
+
+        <!-- Primary Direct Buttons -->
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <a
+            href="https://x.com/orangzeb_9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-btn flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-emerald-500 text-white font-bold text-sm shadow-lg"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            Follow on X
+          </a>
+
+          <a
+            href="https://wa.me/923086834109"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-btn flex items-center justify-center gap-2 px-3 py-3 rounded-2xl bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#6ee79c] font-bold text-sm border border-[#25D366]/35"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.82 1.49h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.23-.37a9.88 9.88 0 0 1-1.51-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.85-9.95 9.85zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            WhatsApp
+          </a>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mt-6 flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Profile Sections">
+          <button type="button" class="tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-gray-300 whitespace-nowrap" data-tab="socials">
+            Socials &amp; Contact
+          </button>
+          <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-gray-300 whitespace-nowrap" data-tab="launch">
+            Where I Launch
+          </button>
+          <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-gray-300 whitespace-nowrap" data-tab="bot">
+            My Bot &amp; Stack
+          </button>
+          <button type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 text-gray-300 whitespace-nowrap" data-tab="safety">
+            Trust &amp; Safety
+          </button>
+        </div>
+
+        <!-- Tab 1: Socials & Contact -->
+        <div id="panel-socials" class="tab-panel mt-4 space-y-2.5">
+          <a href="https://x.com/orangzeb_9" target="_blank" rel="noopener noreferrer" class="link-btn flex items-center justify-between gap-3 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">X (Twitter)</p>
+                <p class="text-xs text-gray-400 truncate">@orangzeb_9</p>
+              </div>
+            </div>
+            <span class="text-gray-400 text-sm shrink-0">↗</span>
+          </a>
+
+          <a href="https://www.instagram.com/orangzeb_9/" target="_blank" rel="noopener noreferrer" class="link-btn flex items-center justify-between gap-3 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#f58529]/30 via-[#dd2a7b]/30 to-[#8134af]/30 text-pink-300 border border-pink-400/25 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">Instagram</p>
+                <p class="text-xs text-gray-400 truncate">@orangzeb_9</p>
+              </div>
+            </div>
+            <span class="text-gray-400 text-sm shrink-0">↗</span>
+          </a>
+
+          <a href="https://www.tiktok.com/@orangzeb_109" target="_blank" rel="noopener noreferrer" class="link-btn flex items-center justify-between gap-3 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-cyan-400/15 text-cyan-200 border border-cyan-400/25 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">TikTok</p>
+                <p class="text-xs text-gray-400 truncate">@orangzeb_109</p>
+              </div>
+            </div>
+            <span class="text-gray-400 text-sm shrink-0">↗</span>
+          </a>
+
+          <a href="https://www.facebook.com/search/top?q=Orangzeb%20nagra" target="_blank" rel="noopener noreferrer" class="link-btn flex items-center justify-between gap-3 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 border border-blue-400/25 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">Facebook</p>
+                <p class="text-xs text-gray-400 truncate">Orangzeb nagra</p>
+              </div>
+            </div>
+            <span class="text-gray-400 text-sm shrink-0">↗</span>
+          </a>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a href="tel:+923086834109" class="link-btn flex items-center justify-between gap-2 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-white">Call / WhatsApp</p>
+                  <p class="text-xs text-gray-400 truncate">03086834109</p>
+                </div>
+              </div>
+              <span class="text-gray-400 text-xs">↗</span>
+            </a>
+
+            <button type="button" id="copyEmailBtn" class="link-btn flex items-center justify-between gap-2 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5 text-left">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-white">Email (tap copy)</p>
+                  <p class="text-xs text-gray-400 truncate">Orangzebnagra786@gmail.com</p>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <a href="mailto:Orangzebnagra786@gmail.com" class="link-btn flex items-center justify-center gap-2 rounded-2xl bg-amber-400/10 hover:bg-amber-400/15 border border-amber-400/25 px-4 py-2.5 text-xs font-semibold text-amber-200">
+            Send Direct Email → Orangzebnagra786@gmail.com
+          </a>
+
+          <a href="https://github.com/orangzebnagra786-blip" target="_blank" rel="noopener noreferrer" class="link-btn flex items-center justify-between gap-3 rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-200 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.08 11.08 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-white truncate">GitHub</p>
+                <p class="text-xs text-gray-400 truncate">github.com/orangzebnagra786-blip</p>
+              </div>
+            </div>
+            <span class="text-gray-400 text-sm shrink-0">↗</span>
+          </a>
+        </div>
+
+        <!-- Tab 2: Where I Launch -->
+        <div id="panel-launch" class="tab-panel hidden mt-4 space-y-3">
+          <div class="rounded-2xl bg-purple-500/10 border border-purple-400/25 p-4">
+            <h2 class="text-sm font-bold text-purple-200">🟣 Pump.fun (Solana)</h2>
+            <p class="mt-1 text-xs sm:text-sm text-gray-300 leading-relaxed">
+              Where I launch and track fresh Solana memecoins on the official bonding curve — starting from New Pairs and aiming to build real momentum toward migration.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/25 p-4">
+            <h2 class="text-sm font-bold text-emerald-200">📈 Raydium / PumpSwap &amp; DexScreener</h2>
+            <p class="mt-1 text-xs sm:text-sm text-gray-300 leading-relaxed">
+              For migrated Solana tokens, liquidity checks, live charts, holder stats, and verifying real volume before touching any play.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.04] border border-white/15 p-4">
+            <h2 class="text-sm font-bold text-white">⚫ OKX · X Layer</h2>
+            <p class="mt-1 text-xs sm:text-sm text-gray-300 leading-relaxed">
+              Tracking emerging X Layer memes, callouts, and fresh cross-chain rotations alongside Solana.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 3: My Bot & Stack -->
+        <div id="panel-bot" class="tab-panel hidden mt-4 space-y-3">
+          <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4">
+            <h2 class="text-sm font-bold text-white">24/7 Cloud Memecoin &amp; Trend Bot</h2>
+            <p class="mt-1 text-xs sm:text-sm text-gray-300 leading-relaxed">
+              I built and run my own read-only monitoring bot (<span class="text-emerald-300 font-semibold">memecoin-agent</span>) hosted on Railway + MySQL that alerts me on Telegram when fresh narratives move.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <p class="text-xs font-bold text-purple-200">1-Min Market Scan</p>
+              <p class="mt-1 text-xs text-gray-400">Tracks DexScreener spikes &amp; hot multi-coin X links.</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <p class="text-xs font-bold text-emerald-200">5-Min News Radar</p>
+              <p class="mt-1 text-xs text-gray-400">Watches Google News, Decrypt &amp; Cointelegraph.</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <p class="text-xs font-bold text-amber-200">Pump.fun &amp; Whales</p>
+              <p class="mt-1 text-xs text-gray-400">Follows live migrations, fresh tokens &amp; whale moves.</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3.5">
+              <p class="text-xs font-bold text-cyan-200">1-Tap X Workflow</p>
+              <p class="mt-1 text-xs text-gray-400">Every alert prepares a fast tweet &amp; reply draft for X.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Trust & Safety -->
+        <div id="panel-safety" class="tab-panel hidden mt-4 space-y-3">
+          <div class="rounded-2xl bg-amber-400/10 border border-amber-400/30 p-4">
+            <h2 class="text-sm font-bold text-amber-200">100% Real — No Fake Promises</h2>
+            <p class="mt-1 text-xs sm:text-sm text-gray-300 leading-relaxed">
+              Memecoins are risky and fast. Nothing I post is financial advice — I share ideas, memes, news, and what I am watching in real time. Always DYOR.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/25 p-4">
+            <h2 class="text-sm font-bold text-emerald-200">Verify My Official Handles</h2>
+            <p class="mt-1 text-xs sm:text-sm text-gray-300 leading-relaxed">
+              I will never ask for your seed phrase, private key, or random wallet-connect approvals. Only trust the exact accounts listed here: X/IG <span class="text-white font-semibold">@orangzeb_9</span>, TikTok <span class="text-white font-semibold">@orangzeb_109</span>, and WhatsApp <span class="text-white font-semibold">03086834109</span>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+          <span>© 2026 OrangZeb Nagra · Pakistan</span>
+          <span>Memecoin Trader &amp; Creator · DYOR</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast glass rounded-full px-4 py-2 text-xs font-semibold text-emerald-300 border border-emerald-400/40 shadow-xl">
+    Copied
+  </div>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2000);
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          panels.forEach((p) => {
+            p.classList.toggle('hidden', p.id !== 'panel-' + target);
+          });
+        });
+      });
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
+          const email = 'Orangzebnagra786@gmail.com';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(email);
+            } else {
+              throw new Error('fallback');
+            }
+            showToast('Copied: ' + email);
+          } catch (err) {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showToast('Copied: ' + email);
+            } catch (e) {
+              showToast(email);
+            }
+            document.body.removeChild(ta);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
